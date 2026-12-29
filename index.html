@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>線上抽獎系統</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" data-nav="draw">
+      <span class="brand-mark">★</span>
+      <span class="brand-text">幸運抽獎</span>
+    </div>
+    <nav class="topnav">
+      <button class="nav-btn" data-nav="draw">抽獎畫面</button>
+      <button class="nav-btn" data-nav="admin">後臺設定</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== 抽獎畫面 ===================== -->
+    <section id="view-draw" class="view">
+      <div class="draw-head">
+        <!--<button class="btn btn-ghost" id="btn-back">← 返回後臺設定</button>-->
+        <div class="draw-title">
+          <h1 id="draw-prize-name"></h1>
+        </div>
+        <!--<button class="btn btn-ghost" id="btn-export-prize">匯出本獎項得獎名單</button>-->
+      </div>
+
+      <div class="stage">
+        <div class="draw-count-panel">
+          <label class="draw-count-label" for="draw-count">抽出人數</label>
+          <input type="number" id="draw-count" class="draw-count" min="1" step="1" placeholder="請輸入">
+          <span class="draw-progress" id="draw-progress"></span>
+          <button class="btn btn-danger-ghost" id="btn-clear-draw">繼續下一個獎項</button>
+        </div>
+        <div class="machine">
+          <div class="machine-lights" aria-hidden="true"></div>
+          <div class="reels" id="reels"></div>
+          <div class="winner-banner" id="winner-banner">
+            <span class="wb-code"></span>
+            <span class="wb-name"></span>
+            <span class="wb-unit"></span>
+          </div>
+        </div>
+        <div class="draw-actions">
+          <button class="btn btn-draw" id="btn-draw-step">逐一抽出</button>
+          <div class="draw-all-group">
+            <label class="draw-animate-toggle" for="draw-animate">
+              <input type="checkbox" id="draw-animate">
+              <span>顯示動畫</span>
+            </label>
+            <button class="btn btn-draw" id="btn-draw-all">一次抽出</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="winners-wrap">
+        <div class="winners-head">
+          <h2>恭喜下列得獎者 <!-- <span class="count" id="winner-count"></span> --></h2>
+          <button class="btn btn-ghost" id="btn-export-prize">匯出本獎項得獎名單</button>
+        </div>
+        <ol class="winner-list" id="winner-list"></ol>
+        <div class="winner-pager hidden" id="winner-pager">
+          <button class="btn btn-ghost btn-sm" id="btn-page-prev">上一頁</button>
+          <span class="winner-page-info" id="winner-page-info"></span>
+          <button class="btn btn-ghost btn-sm" id="btn-page-next">下一頁</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 後臺設定 ===================== -->
+    <section id="view-admin" class="view hidden">
+      <div class="view-head">
+        <div>
+          <h1>後臺設定</h1>
+          <p class="sub">匯入人員名單，或匯出抽獎結果。資料會儲存在此瀏覽器中。</p>
+        </div>
+      </div>
+
+      <div class="admin-cards">
+        <div class="card">
+          <h3>匯入人員名單</h3>
+          <p class="hint">檔案欄位：員工代號、姓名、單位（例如：名單.xlsx）</p>
+          <label class="file-drop" id="drop-people">
+            <input type="file" accept=".xlsx" id="file-people">
+            <span>點選或拖曳 .xlsx 檔案到此</span>
+          </label>
+          <button class="btn btn-ghost btn-sm hidden" id="btn-reimport-people">重新匯入人員名單</button>
+          <p class="status" id="status-people"></p>
+        </div>
+        <div class="card">
+          <h3>匯出</h3>
+          <p class="hint">匯出為 Excel (.xlsx) 檔案</p>
+          <div class="btn-col">
+            <button class="btn btn-gold" id="btn-export-all">匯出全部得獎名單</button>
+            <button class="btn btn-ghost" id="btn-export-remaining">匯出未得獎人員名單</button>
+          </div>
+          <h3 class="mt">重置</h3>
+          <div class="btn-col">
+            <button class="btn btn-danger" id="btn-reset-winners">清除所有得獎紀錄</button>
+            <button class="btn btn-danger-ghost" id="btn-clear-all">清除全部資料</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>人員名單 <span class="count" id="admin-people-count"></span></h3>
+          <input type="search" class="search" id="people-search" placeholder="搜尋員工代號 / 姓名 / 單位">
+        </div>
+        <div class="table-wrap tall">
+          <table class="tbl" id="tbl-people">
+            <thead><tr><th>#</th><th>員工代號</th><th>姓名</th><th>單位</th><th>得獎輪次</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="js/xlsx-lite.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
